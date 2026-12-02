@@ -1,119 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  行根布局不能有 background：带背景的行会抢走朗读/收藏按钮的无界涟漪（投影宿主变成行背景），
+  而 1dp 行背景会让涟漪完全画不出来。分隔线因此改成末尾的独立 View；
+  下方 padding 9dp→8dp 由 1dp 分隔线补回，行高与原来一致。
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:paddingStart="@dimen/word_card_padding"
-    android:paddingTop="8dp"
-    android:paddingEnd="@dimen/word_card_padding_end"
-    android:paddingBottom="9dp"
-    android:layout_marginTop="6dp"
-    android:background="@drawable/bg_overlay_divider_bottom">
+    android:orientation="vertical"
+    android:layout_marginTop="6dp">
 
-    <!--
-      难度标签：要与单词行中心对齐。
-      单词行被 40dp 的朗读/收藏按钮撑高，标签高 20dp，
-      所以下移 (40-20)/2 = 10dp —— 改按钮高度或标签高度时这个值要跟着改。
-      编辑纸感方案里不再用色块胶囊，只用同色系文字，减少卡片上的噪点。
-    -->
-    <TextView
-        android:id="@+id/tvDifficulty"
-        android:layout_width="wrap_content"
-        android:layout_height="20dp"
-        android:layout_marginTop="10dp"
-        android:minWidth="24dp"
-        android:gravity="center"
-        android:textSize="10sp"
-        android:textStyle="bold"
-        android:textColor="@color/difficulty_medium_text" />
-
-    <!-- 单词信息 -->
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:layout_marginStart="10dp"
-        android:orientation="vertical">
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/word_card_padding"
+        android:paddingTop="8dp"
+        android:paddingEnd="@dimen/word_card_padding_end"
+        android:paddingBottom="8dp">
 
         <!--
-          必须关闭 baseline 对齐：水平 LinearLayout 默认按文字基线排列，
-          这行里塞进 40dp 的图标按钮后，单词会被贴到行顶部而不是垂直居中，
-          gravity="center_vertical" 形同虚设，左侧难度标签也就对不上了。
+          难度标签：要与单词行中心对齐。
+          单词行被 40dp 的朗读/收藏按钮撑高，标签高 20dp，
+          所以下移 (40-20)/2 = 10dp —— 改按钮高度或标签高度时这个值要跟着改。
+          编辑纸感方案里不再用色块胶囊，只用同色系文字，减少卡片上的噪点。
         -->
+        <TextView
+            android:id="@+id/tvDifficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:layout_marginTop="10dp"
+            android:minWidth="24dp"
+            android:gravity="center"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="@color/difficulty_medium_text" />
+
+        <!-- 单词信息 -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:baselineAligned="false">
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:orientation="vertical">
 
             <!--
-              单词与音标上下排：同一行时「长单词 + 音标」会互相抢宽度，
-              音标总被挤成省略号。分行后两者都拿满文本区宽度，
-              长单词和长音标都能完整显示；音标为空时在代码里隐藏，不占行高。
+              必须关闭 baseline 对齐：水平 LinearLayout 默认按文字基线排列，
+              这行里塞进 40dp 的图标按钮后，单词会被贴到行顶部而不是垂直居中，
+              gravity="center_vertical" 形同虚设，左侧难度标签也就对不上了。
             -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center_vertical">
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:baselineAligned="false">
 
-                <TextView
-                    android:id="@+id/tvWord"
-                    android:layout_width="match_parent"
+                <!--
+                  单词与音标上下排：同一行时「长单词 + 音标」会互相抢宽度，
+                  音标总被挤成省略号。分行后两者都拿满文本区宽度，
+                  长单词和长音标都能完整显示；音标为空时在代码里隐藏，不占行高。
+                -->
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:maxLines="1"
-                    android:ellipsize="end"
-                    android:textAppearance="@style/TextAppearance.SubtitleTranslator.Word" />
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/tvPhonetic"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:maxLines="1"
-                    android:ellipsize="end"
-                    android:textAppearance="@style/TextAppearance.SubtitleTranslator.Phonetic" />
+                    <TextView
+                        android:id="@+id/tvWord"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:textAppearance="@style/TextAppearance.SubtitleTranslator.Word" />
+
+                    <TextView
+                        android:id="@+id/tvPhonetic"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:textAppearance="@style/TextAppearance.SubtitleTranslator.Phonetic" />
+                </LinearLayout>
+
+                <!--
+                  40dp 点击区 + 8dp padding；图标使用次级色弱化视觉噪音，收藏点亮时切回品牌色
+                -->
+                <ImageButton
+                    android:id="@+id/btnPronounce"
+                    android:layout_width="@dimen/word_icon_size"
+                    android:layout_height="@dimen/word_icon_size"
+                    android:padding="@dimen/word_icon_padding"
+                    android:scaleType="fitCenter"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_volume_up"
+                    android:tint="@color/text_secondary"
+                    android:contentDescription="@string/action_pronounce" />
+
+                <ImageButton
+                    android:id="@+id/btnSaveWord"
+                    android:layout_width="@dimen/word_icon_size"
+                    android:layout_height="@dimen/word_icon_size"
+                    android:padding="@dimen/word_icon_padding"
+                    android:scaleType="fitCenter"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_bookmark_border"
+                    android:tint="@color/text_secondary"
+                    android:contentDescription="@string/action_save_word" />
             </LinearLayout>
 
-            <!--
-              40dp 点击区 + 8dp padding；图标使用次级色弱化视觉噪音，收藏点亮时切回品牌色
-            -->
-            <ImageButton
-                android:id="@+id/btnPronounce"
-                android:layout_width="@dimen/word_icon_size"
-                android:layout_height="@dimen/word_icon_size"
-                android:padding="@dimen/word_icon_padding"
-                android:scaleType="fitCenter"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_volume_up"
-                android:tint="@color/text_secondary"
-                android:contentDescription="@string/action_pronounce" />
-
-            <ImageButton
-                android:id="@+id/btnSaveWord"
-                android:layout_width="@dimen/word_icon_size"
-                android:layout_height="@dimen/word_icon_size"
-                android:padding="@dimen/word_icon_padding"
-                android:scaleType="fitCenter"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_bookmark_border"
-                android:tint="@color/text_secondary"
-                android:contentDescription="@string/action_save_word" />
+            <!-- 补回卡片右侧少掉的 8dp，让释义文字的视觉右留白仍与左侧一致 -->
+            <TextView
+                android:id="@+id/tvMeanings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/word_icon_padding"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:textSize="13sp"
+                android:textColor="@color/text_meaning"
+                android:lineSpacingMultiplier="1.25" />
         </LinearLayout>
 
-        <!-- 补回卡片右侧少掉的 8dp，让释义文字的视觉右留白仍与左侧一致 -->
-        <TextView
-            android:id="@+id/tvMeanings"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/word_icon_padding"
-            android:maxLines="2"
-            android:ellipsize="end"
-            android:textSize="13sp"
-            android:textColor="@color/text_meaning"
-            android:lineSpacingMultiplier="1.25" />
     </LinearLayout>
+
+    <!-- 发丝分隔线：独立 View，不再挂在行背景上 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/overlay_divider" />
 
 </LinearLayout>
